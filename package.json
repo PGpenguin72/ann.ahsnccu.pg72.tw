@@ -1,0 +1,16 @@
+{
+  "name": "ahsnccu-ann",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker，每小時檢查政大附中網站五個消息公佈欄，有新公告就寄 email（含標題、內文、附件連結）到 `ahsnccu@pg72.tw`。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mimetext": "^3.0.28"
+  }
+}

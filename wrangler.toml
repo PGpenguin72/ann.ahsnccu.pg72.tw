@@ -1,0 +1,36 @@
+name = "ahsnccu-ann"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+workers_dev = true
+routes = [
+  { pattern = "ann.ahsnccu.pg72.tw", custom_domain = true }
+]
+
+# 每小時整點執行
+[triggers]
+crons = ["0 * * * *"]
+
+[[kv_namespaces]]
+binding = "SEEN"
+id = "9acc1d50c9e945d4b5bf2ce218135510"
+
+# Cloudflare Email Workers 寄信（不限定收件人 = 可寄給任何「已驗證」的目的地地址）
+[[send_email]]
+name = "MAILER"
+
+# 附件永久備份
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "ahsnccu-ann-files"
+
+[vars]
+MAIL_FROM_NAME = "AHSNCCU 公告監控中心"
+MAIL_FROM = "ann.ahsnccu@pg72.tw"
+CF_ACCOUNT_ID = "9e1e36d2ce92a214f3e9dbb96b0be9d2"
+
+# Secrets（wrangler secret put ...）:
+#   CF_API_TOKEN — 權限：Account / Email Routing Addresses / Edit
+#   MAIL_TO     — 站長收件信箱
+#   TRIGGER_KEY — /run /test /retest 的觸發密碼
